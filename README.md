@@ -1,6 +1,6 @@
-# Austin 311 · Can we beat last week's count?
+# Austin 311 | Demand forecasting and decision support
 
-**[Open the live Austin 311 dashboard →](https://dheeraj-kushakula.github.io/austin-311-forecast/dashboard.html)**
+**[Open the live Austin 311 dashboard →](https://dheeraj-kushakula.github.io/austin-311-forecast/dashboard.html)** · [Definitions, process and evaluation](DEFINITIONS.md)
 
 A next-day planning exercise using SQL and Python. A planner wants to anticipate incoming citywide service requests. How much does averaging several matching weekdays help?
 
@@ -14,6 +14,24 @@ A next-day planning exercise using SQL and Python. A planner wants to anticipate
 
 The average won this comparison. On October 5 it still forecast 783.25 against 942 recorded arrivals. Test a buffer on a fresh period before relying on this for capacity planning. Request counts alone cannot determine staffing or savings.
 
+## What makes this useful?
+
+The four-week average beat the weekly baseline on **61 of 92 days** and had lower average error in August, September and October. Tuesdays averaged 876 requests and Sundays 406. Planners can use those differences to anticipate demand and review unusually busy days. The five largest underestimates all exceeded 100 requests.
+
+## Evidence-based Q&A and optional local AI
+
+The dashboard includes five expandable answers calculated from the test data. The Python assistant uses a rule-based agent to retrieve the relevant summary or daily record. An optional retrieval-augmented generation (RAG) step asks a local language model to explain that evidence. The model never forecasts demand. No live AI service runs on GitHub Pages.
+
+    python3 assistant311.py "Which forecast worked best?"
+    python3 assistant311.py "2026-10-05"
+    python3 test_assistant.py
+
+For optional generation, start [Ollama](https://ollama.com/) with a local text model you already have installed. Replace MODEL_NAME with its name.
+
+    python3 assistant311.py "Which forecast worked best?" --model MODEL_NAME
+
+Read the evidence before relying on an AI draft. The retrieval tests cover 18 example prompts and 92 dates. The number check uses a simulated response. Generated explanations have not been evaluated with a real model.
+
 ## Reproduce for free
 
 Download the repository ZIP, extract it and open dashboard.html in a browser. To rebuild, run the following in the extracted folder with Python 3.10 or newer and SQLite 3.25 or newer. No package installation or API key is needed on a standard current Python installation.
@@ -21,7 +39,7 @@ Download the repository ZIP, extract it and open dashboard.html in a browser. To
     python3 forecast.py
     python3 check.py
 
-On Windows use py instead of python3. In [Colab](https://colab.research.google.com/), upload daily.json, features.sql, check.py and forecast.py together in Files. Run `!python forecast.py` then `!python check.py`. Download dashboard.html from Files to view it locally.
+On Windows use py instead of python3. In [Colab](https://colab.research.google.com/), upload daily.json, features.sql, check.py, assistant311.py and forecast.py together in Files. Run `!python forecast.py` then `!python check.py`. Download dashboard.html from Files to view it locally.
 
 ## Method and data
 

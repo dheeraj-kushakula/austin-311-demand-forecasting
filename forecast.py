@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from statistics import linear_regression, mean
 import json
 import sqlite3
+from assistant311 import evidence
 
 ROOT = Path(__file__).resolve().parent
 START = date(2026, 8, 1)
@@ -78,6 +79,7 @@ def report(rows):
     body = ''.join(f'<tr><td>{date.fromisoformat(d):%a, %b %d}</td><td>{p:,.0f}</td><td>{a:,}</td><td>+{a-p:.0f}</td></tr>' for d,a,_,p,_ in worst)
     day, actual, _, expected, _ = worst[0]
     print('largest underestimate',worst[0])
+    questions = ''.join(f'<details><summary>{q}</summary><p>{answer}</p><small>{source}</small></details>' for q,_,answer,source in evidence(rows).values())
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Austin 311 | How many requests should we expect?</title>
 <style>
@@ -97,6 +99,7 @@ p{{margin:10px 0 18px}}p:last-child{{margin-bottom:0}}.hero p{{font-size:18px;ma
 table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}}td,th{{text-align:right;padding:10px 2px;border-bottom:1px solid #e1e9ed}}
 td:first-child,th:first-child{{text-align:left}}summary{{cursor:pointer;font-weight:700}}svg{{width:100%}}footer{{color:#475f71}}
 @media(max-width:750px){{main{{grid-template-columns:1fr}}td,th{{font-size:13px}}.bar{{font-size:14px}}.methods span{{width:122px}}.plot{{overflow:auto}}svg{{min-width:680px}}}}
+.qa details{{border:0;border-top:1px solid #dbe4e6;border-radius:0;padding:12px 0;color:#125548}}.qa details p{{color:#152f46;margin-bottom:5px}}.qa small{{letter-spacing:.06em}}
 </style>
 <header><strong>Austin 311 &nbsp; / &nbsp; City service requests</strong><span>August – October 2026 · {len(rows)} days</span></header>
 <main>
@@ -104,6 +107,10 @@ td:first-child,th:first-child{{text-align:left}}summary{{cursor:pointer;font-wei
 <h1>Looking back four weeks cut forecast errors by <em>{100*(1-errors[1]/errors[0]):.0f}%.</em></h1>
 <p>To predict a Friday, we averaged the previous four Fridays. Across all days, this approach was off by about <strong>{errors[1]:.0f} requests a day</strong>, compared with <strong>{errors[0]:.0f}</strong> when we used just the week before.</p>
 </section>
+<section class="wide qa"><small>Decision support &nbsp; / &nbsp; Explore the evidence</small>
+<h2>What would you like to know?</h2>
+<p>Choose a question to see an answer calculated from the 92-day test. <a href="https://github.com/dheeraj-kushakula/austin-311-forecast/blob/main/DEFINITIONS.md">Explore the data science and optional AI assistant ↗</a></p>
+{questions}</section>
 <section><small>01 &nbsp; / &nbsp; Demand</small><h2>When was Austin 311 busiest?</h2>
 <p>Average requests received each day of the week</p>{day_bars}
 <p class="note"><b>Tuesdays averaged more than twice as many requests as Sundays.</b> Compare each day with the same day of the week when planning for demand.</p></section>
