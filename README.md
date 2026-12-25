@@ -1,5 +1,7 @@
 # Austin 311 · Can we beat last week's count?
 
+**[Open the live Austin 311 dashboard →](https://dheeraj-kushakula.github.io/austin-311-forecast/dashboard.html)**
+
 A next-day planning exercise using SQL and Python. A planner wants to anticipate incoming citywide service requests. How much does averaging several matching weekdays help?
 
 **The four-week average reduced mean absolute error by 29.2% versus last week's count** on 92 historical targets from August 1 through October 31, 2026.
