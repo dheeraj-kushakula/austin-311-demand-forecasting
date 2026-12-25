@@ -1,8 +1,8 @@
-# Austin 311 | Demand forecasting and decision support
+# Austin 311 Demand Forecasting | Time Series & Decision Support
 
-**[Open the live Austin 311 dashboard →](https://dheeraj-kushakula.github.io/austin-311-forecast/dashboard.html)** · [Definitions, process and evaluation](DEFINITIONS.md)
+**[Open the live Austin 311 dashboard →](https://dheeraj-kushakula.github.io/austin-311-demand-forecasting/dashboard.html)** · [Definitions, process and evaluation](DEFINITIONS.md)
 
-A next-day planning exercise using SQL and Python. A planner wants to anticipate incoming citywide service requests. How much does averaging several matching weekdays help?
+How many city service requests should Austin expect tomorrow? This project uses SQL and Python to compare three time-series forecasting methods and identify days when demand exceeded expectations.
 
 **The four-week average reduced mean absolute error by 29.2% versus last week's count** on 92 historical targets from August 1 through October 31, 2026.
 

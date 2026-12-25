@@ -81,7 +81,7 @@ def report(rows):
     print('largest underestimate',worst[0])
     questions = ''.join(f'<details><summary>{q}</summary><p>{answer}</p><small>{source}</small></details>' for q,_,answer,source in evidence(rows).values())
     page = f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Austin 311 | How many requests should we expect?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Austin 311 Demand Forecasting | Daily Service Requests</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:auto;padding:26px 4% 44px;max-width:1180px;font:16px/1.55 system-ui;color:#152f46;background:#f3f6f7}}
 header,.bar,footer{{display:flex;align-items:center;justify-content:space-between;gap:12px}}header,footer{{flex-wrap:wrap;font-size:14px}}
@@ -109,7 +109,7 @@ td:first-child,th:first-child{{text-align:left}}summary{{cursor:pointer;font-wei
 </section>
 <section class="wide qa"><small>Decision support &nbsp; / &nbsp; Explore the evidence</small>
 <h2>What would you like to know?</h2>
-<p>Choose a question to see an answer calculated from the 92-day test. <a href="https://github.com/dheeraj-kushakula/austin-311-forecast/blob/main/DEFINITIONS.md">Explore the data science and optional AI assistant ↗</a></p>
+<p>Choose a question to see an answer calculated from the 92-day test. <a href="https://github.com/dheeraj-kushakula/austin-311-demand-forecasting/blob/main/DEFINITIONS.md">Explore the data science and optional AI assistant ↗</a></p>
 {questions}</section>
 <section><small>01 &nbsp; / &nbsp; Demand</small><h2>When was Austin 311 busiest?</h2>
 <p>Average requests received each day of the week</p>{day_bars}
@@ -127,7 +127,7 @@ td:first-child,th:first-child{{text-align:left}}summary{{cursor:pointer;font-wei
 <div class="plot"><svg viewBox="0 0 1000 350" role="img" aria-label="Daily request counts and four-week forecasts from August through October 2026">{chart}</svg></div>
 <p>We used only earlier dates to estimate each day. The average gap fell from {errors[0]:.2f} to {errors[1]:.2f} requests, a {100*(1-errors[1]/errors[0]):.1f}% reduction. The percentage describes the change in forecast error. It does not measure a drop in service requests.</p>
 <p>These results cover three months of historical data, which may include revisions. Test more months before relying on this pattern year-round.</p></details>
-</main><footer><span>Historical analysis · Counts rounded to whole requests</span><a href="https://data.austintexas.gov/d/xwdj-i9he">City of Austin data ↗</a><a href="https://github.com/dheeraj-kushakula/austin-311-forecast">Project on GitHub ↗</a></footer></html>"""
+</main><footer><span>Historical analysis · Counts rounded to whole requests</span><a href="https://data.austintexas.gov/d/xwdj-i9he">City of Austin data ↗</a><a href="https://github.com/dheeraj-kushakula/austin-311-demand-forecasting">Project on GitHub ↗</a></footer></html>"""
     (ROOT/'dashboard.html').write_text(page)
 
 

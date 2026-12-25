@@ -1,6 +1,6 @@
 # Austin 311 | A field guide to forecasting and AI
 
-[Explore the dashboard](https://dheeraj-kushakula.github.io/austin-311-forecast/dashboard.html) · [Run the project](README.md) · [Inspect the test results](results.json)
+[Explore the dashboard](https://dheeraj-kushakula.github.io/austin-311-demand-forecasting/dashboard.html) · [Run the project](README.md) · [Inspect the test results](results.json)
 
 ## 1. What decision are we helping with?
 
